@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title data-i18n="options.title">InstantWiki AI · Settings</title>
+        <link rel="stylesheet" href="options.css" />
+    </head>
+    <body>
+        <main class="card">
+            <header class="card-head">
+                <div class="brand-badge">
+                    <svg
+                        viewBox="0 0 32 32"
+                        width="30"
+                        height="30"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <rect
+                            x="1.5"
+                            y="1.5"
+                            width="29"
+                            height="29"
+                            rx="9"
+                            fill="#9CB080"
+                        />
+                        <text
+                            x="16"
+                            y="23"
+                            text-anchor="middle"
+                            font-family="Georgia, 'Times New Roman', serif"
+                            font-size="19"
+                            font-weight="700"
+                            fill="#273338"
+                        >
+                            I
+                        </text>
+                    </svg>
+                </div>
+                <div>
+                    <h1>InstantWiki AI</h1>
+                    <p class="subtitle" data-i18n="options.subtitle">
+                        Explains selected text using the page's context.
+                    </p>
+                </div>
+            </header>
+
+            <section class="field">
+                <label for="uiLanguage" data-i18n="options.ui_language_label"
+                    >UI language</label
+                >
+                <select id="uiLanguage"></select>
+                <p class="hint" data-i18n="options.ui_language_hint">
+                    Language used by the extension interface.
+                </p>
+            </section>
+
+            <section class="field">
+                <label data-i18n="options.auth_method">Authentication</label>
+                <div class="seg" id="authToggle" role="tablist">
+                    <button
+                        type="button"
+                        class="seg-btn"
+                        data-mode="apiKey"
+                        data-i18n="options.auth_api_key"
+                    >
+                        API key
+                    </button>
+                    <button
+                        type="button"
+                        class="seg-btn"
+                        data-mode="chatgpt"
+                        data-i18n="options.auth_chatgpt"
+                    >
+                        ChatGPT login
+                    </button>
+                </div>
+                <p class="hint" data-i18n="options.auth_hint">
+                    ChatGPT login answers through your own subscription
+                    (unofficial; may stop working if OpenAI changes policy).
+                </p>
+            </section>
+
+            <section class="field" id="apiKeySection">
+                <label for="apiKey" data-i18n="options.api_key_label"
+                    >OpenAI API key</label
+                >
+                <div class="input-row">
+                    <input
+                        id="apiKey"
+                        type="password"
+                        placeholder="sk-..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    />
+                    <button
+                        id="toggleKey"
+                        type="button"
+                        class="ghost"
+                        data-i18n="options.show"
+                    >
+                        Show
+                    </button>
+                </div>
+                <p class="hint" data-i18n="options.api_key_hint">
+                    The key is stored only in this browser and never sent
+                    anywhere else.
+                </p>
+            </section>
+
+            <section class="field" id="chatgptSection" hidden>
+                <label data-i18n="options.chatgpt_account"
+                    >ChatGPT account</label
+                >
+                <div id="oauthLoggedOut">
+                    <button
+                        id="oauthLogin"
+                        type="button"
+                        class="primary"
+                        data-i18n="options.oauth_login"
+                    >
+                        Sign in with ChatGPT
+                    </button>
+                </div>
+                <div id="oauthLoggedIn" class="account-row" hidden>
+                    <span id="accountEmail" class="account-email"></span>
+                    <button
+                        id="oauthLogout"
+                        type="button"
+                        class="ghost"
+                        data-i18n="options.oauth_logout"
+                    >
+                        Log out
+                    </button>
+                </div>
+                <p class="hint" id="oauthStatus" data-i18n="options.oauth_hint">
+                    Sign in with your ChatGPT account to get answers through
+                    your subscription.
+                </p>
+            </section>
+
+            <section class="field">
+                <label for="model" data-i18n="options.model_label"
+                    >GPT model</label
+                >
+                <select id="model"></select>
+                <p class="hint" data-i18n="options.model_hint">
+                    Model used to generate explanations.
+                </p>
+            </section>
+
+            <section class="field">
+                <label for="reasoning" data-i18n="options.reasoning_label"
+                    >Reasoning effort</label
+                >
+                <select id="reasoning"></select>
+                <p class="hint" data-i18n="options.reasoning_hint">
+                    Applies only to reasoning models (GPT-5 / o-series). Higher
+                    effort reasons more deeply but is slower and uses more
+                    tokens.
+                </p>
+            </section>
+
+            <section class="field">
+                <label for="language" data-i18n="options.language_label"
+                    >Explanation language</label
+                >
+                <input
+                    id="language"
+                    list="languageSuggestions"
+                    inputmode="latin"
+                    autocomplete="off"
+                    spellcheck="false"
+                    maxlength="2"
+                />
+                <datalist id="languageSuggestions"></datalist>
+                <p class="hint" data-i18n="options.language_hint">
+                    Type an ISO 639-1 code. Suggestions appear as you type.
+                </p>
+            </section>
+
+            <section class="field">
+                <label for="answerLevel" data-i18n="options.answer_level_label"
+                    >Answer level</label
+                >
+                <select id="answerLevel"></select>
+                <p class="hint" data-i18n="options.answer_level_hint">
+                    Sets the difficulty and tone of explanations.
+                </p>
+            </section>
+
+            <footer class="actions">
+                <span
+                    id="savedMsg"
+                    class="saved"
+                    hidden
+                    data-i18n="options.saved"
+                    >Saved ✓</span
+                >
+                <button
+                    id="save"
+                    type="button"
+                    class="primary"
+                    data-i18n="options.save"
+                >
+                    Save
+                </button>
+            </footer>
+        </main>
+
+        <script src="i18n.js"></script>
+        <script src="options.js"></script>
+    </body>
+</html>

@@ -1,0 +1,37 @@
+# InstantWiki AI
+
+A Chrome extension: select any text on a page, press the **"I" button** that appears, and GPT explains the concept in real time — **using the full page as context**.
+
+## Installation
+
+1. Open `chrome://extensions` in Chrome
+2. Enable **Developer mode** (top right)
+3. Click **Load unpacked** and select this folder (`InstantWikiAI`)
+4. Click the InstantWiki toolbar icon, enter your **API key** (or sign in with ChatGPT), and pick a model/language
+
+## Usage
+
+- Drag-select a word or phrase on any web page → click the `I` button that appears → read the explanation popup
+- Use **Regenerate** at the bottom of the popup to ask again
+
+## Sign in with ChatGPT (unofficial)
+
+"Sign in with ChatGPT" reuses the OAuth flow (PKCE) used by the Codex CLI.
+
+- Flow: OAuth login at `auth.openai.com` → access token issued → answers are requested from
+  `https://chatgpt.com/backend-api/codex/responses` (with a `chatgpt-account-id` header).
+- Tokens are stored only in `chrome.storage.local` (`iwiki_oauth`) and are **never passed to the content script (the page)**. They auto-refresh 5 minutes before expiry.
+- Signing in opens a new tab; after login the extension intercepts the redirect to `localhost:1455` to capture the auth code (the tab closes automatically). A brief connection-error page may flash — that is expected.
+- ⚠️ **This is an unofficial mechanism.** It uses Codex's private client/endpoints rather than an officially supported third-party API, so it **may violate OpenAI's Terms of Service**, and it **can stop working at any time** if OpenAI changes or blocks it (account penalties cannot be ruled out either). Use at your own risk.
+- Models in this mode are limited to the subset allowed by your plan (e.g. `gpt-5.5`, `gpt-5.4`, `gpt-5.4-mini`).
+
+## Notes
+
+- Answers stream from the OpenAI **Responses API** (`/v1/responses`). The model is chosen from a fixed list (`gpt-5.5`, `gpt-5.4`, `gpt-5.4-mini`); the default is `gpt-5.5`.
+- Reasoning models (GPT-5 / o-series) receive the configured **reasoning effort** (`reasoning.effort`, default `low`) instead of `temperature`; other models automatically use `temperature`.
+- The API key is stored only in this browser, and API-key-mode requests are sent directly from the browser to `api.openai.com` only.
+- To save tokens, at most ~6,000 characters of the page body are sent as context.
+
+## License
+
+[MIT](LICENSE)
