@@ -1,5 +1,9 @@
 # InstantWiki AI
 
+
+https://github.com/user-attachments/assets/0951b9e6-bebd-4288-b5d9-d16098596ec7
+
+
 A Chrome extension: select any text on a page, press the **"I" button** that appears, and GPT explains the concept in real time — **using the full page as context**.
 
 ## Installation
