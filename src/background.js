@@ -21,12 +21,12 @@ const CHATGPT_BASE = "https://chatgpt.com/backend-api/codex";
 
 // Supported models (static; the options page reads this via "getModels").
 // Both auth modes use the same curated list; the default is the first entry.
-const MODELS = ["gpt-5.5", "gpt-5.4", "gpt-5.4-mini"];
+const MODELS = ["gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"];
 
 const SETTINGS_DEFAULTS = {
     authMode: "apiKey", // "apiKey" | "chatgpt"
     apiKey: "",
-    model: MODELS[0],
+    model: MODELS[1],
     reasoningEffort: "low", // "low" | "medium" | "high" | "xhigh"
     answerLevel: "basic", // "easy" | "basic" | "professional"
 };

@@ -23,11 +23,11 @@ A Chrome extension: select any text on a page, press the **"I" button** that app
 - Tokens are stored only in `chrome.storage.local` (`iwiki_oauth`) and are **never passed to the content script (the page)**. They auto-refresh 5 minutes before expiry.
 - Signing in opens a new tab; after login the extension intercepts the redirect to `localhost:1455` to capture the auth code (the tab closes automatically). A brief connection-error page may flash — that is expected.
 - ⚠️ **This is an unofficial mechanism.** It uses Codex's private client/endpoints rather than an officially supported third-party API, so it **may violate OpenAI's Terms of Service**, and it **can stop working at any time** if OpenAI changes or blocks it (account penalties cannot be ruled out either). Use at your own risk.
-- Models in this mode are limited to the subset allowed by your plan (e.g. `gpt-5.5`, `gpt-5.4`, `gpt-5.4-mini`).
+- Models in this mode are limited to the subset allowed by your plan (e.g. `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`).
 
 ## Notes
 
-- Answers stream from the OpenAI **Responses API** (`/v1/responses`). The model is chosen from a fixed list (`gpt-5.5`, `gpt-5.4`, `gpt-5.4-mini`); the default is `gpt-5.5`.
+- Answers stream from the OpenAI **Responses API** (`/v1/responses`). The model is chosen from a fixed list (`gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`); the default is `gpt-5.6-terra`.
 - Reasoning models (GPT-5 / o-series) receive the configured **reasoning effort** (`reasoning.effort`, default `low`) instead of `temperature`; other models automatically use `temperature`.
 - The API key is stored only in this browser, and API-key-mode requests are sent directly from the browser to `api.openai.com` only.
 - To save tokens, at most ~6,000 characters of the page body are sent as context.
