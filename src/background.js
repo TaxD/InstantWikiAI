@@ -79,6 +79,53 @@ chrome.action.onClicked.addListener(() => {
     chrome.runtime.openOptionsPage();
 });
 
+// ---------------------------------------------------------------------------
+// Context menu — "Explain with InstantWiki" on any text selection. This is the
+// entry point for pages where the content script cannot run (e.g. Chrome's
+// built-in PDF viewer): the answer then streams into a small extension window.
+// ---------------------------------------------------------------------------
+const CONTEXT_MENU_ID = "iwiki-explain";
+// Recreated on every service-worker start so the title follows the UI locale.
+IWikiI18n.init().then(() => {
+    chrome.contextMenus.removeAll(() => {
+        chrome.contextMenus.create({
+            id: CONTEXT_MENU_ID,
+            title: t("context_menu.explain"),
+            contexts: ["selection"],
+        });
+    });
+});
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+    if (info.menuItemId !== CONTEXT_MENU_ID || !info.selectionText) return;
+    const text = info.selectionText.trim().slice(0, 2000);
+    if (!text) return;
+
+    const openAnswerWindow = () => {
+        const params = new URLSearchParams({
+            text,
+            title: (tab && tab.title) || "",
+            url: info.pageUrl || (tab && tab.url) || "",
+        });
+        chrome.windows.create({
+            url: chrome.runtime.getURL("src/answer.html") + "?" + params,
+            type: "popup",
+            width: 420,
+            height: 560,
+        });
+    };
+
+    if (!tab || tab.id == null) {
+        openAnswerWindow();
+        return;
+    }
+    // Prefer the in-page popup; fall back to the window when no content script
+    // is listening (PDF viewer, chrome:// pages, etc.).
+    chrome.tabs.sendMessage(tab.id, { type: "iwikiExplain", text }, (res) => {
+        if (chrome.runtime.lastError || !res || !res.ok) openAnswerWindow();
+    });
+});
+
 async function openSettings(sender) {
     const tab = sender && sender.tab;
     if (chrome.sidePanel && chrome.sidePanel.open && tab) {
@@ -214,7 +261,14 @@ async function streamExplain(port, { text, context }, signal) {
               ]
             : inputText;
 
-    const body = { model, instructions, input, stream: true };
+    // Let the model search the web when the page context is not enough.
+    const body = {
+        model,
+        instructions,
+        input,
+        stream: true,
+        tools: [{ type: "web_search" }],
+    };
     // GPT-5 / o-series are reasoning models: they take `reasoning.effort`
     // instead of `temperature`. ("-chat" variants are not reasoning models.)
     const isReasoning = /^(gpt-5|o\d)/i.test(model) && !/chat/i.test(model);
@@ -340,6 +394,7 @@ function buildInstructions(language, answerLevel) {
         "- Use the surrounding page context to disambiguate and tailor the explanation to how the term is used on this page.\n" +
         "- Be accurate and concise. Prefer short paragraphs and use Markdown (bold, lists, small headings) when it helps.\n" +
         "- Start directly with the explanation; do not restate the question or add greetings.\n" +
+        "- Use the web search tool when the page context is insufficient or the topic needs up-to-date facts.\n" +
         levelGuidance +
         `- Always respond in the language identified by ISO 639-1 code "${language}".`
     );

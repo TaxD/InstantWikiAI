@@ -3,7 +3,7 @@
   "name": "InstantWiki AI",
   "version": "1.0.0",
   "description": "Instantly explains the concept behind selected text with GPT, using the page as context.",
-  "permissions": ["storage", "sidePanel", "webNavigation"],
+  "permissions": ["storage", "sidePanel", "webNavigation", "contextMenus"],
   "host_permissions": [
     "https://api.openai.com/*",
     "https://auth.openai.com/*",
@@ -34,7 +34,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["src/i18n.js", "src/content.js"],
+      "js": ["src/i18n.js", "src/markdown.js", "src/content.js"],
       "run_at": "document_idle"
     }
   ],

@@ -275,15 +275,6 @@
         const regen = root.querySelector(".iwiki-regen");
 
         let regenHandler = null;
-        let autoScroll = true;
-        body.addEventListener("scroll", () => {
-            autoScroll =
-                body.scrollHeight - body.scrollTop - body.clientHeight < 24;
-        });
-
-        function scrollIfNeeded() {
-            if (autoScroll) body.scrollTop = body.scrollHeight;
-        }
 
         const popup = {
             root,
@@ -293,18 +284,18 @@
                 body.innerHTML =
                     '<div class="iwiki-loading"><span></span><span></span><span></span></div>';
             },
+            // The body does not auto-scroll while streaming: the reader stays
+            // at the top (or wherever they scrolled) as text grows.
             setContent(markdown) {
                 body.innerHTML =
                     renderMarkdown(markdown) +
                     '<span class="iwiki-cursor"></span>';
-                scrollIfNeeded();
             },
             finish(markdown) {
                 body.innerHTML =
                     renderMarkdown(markdown) ||
                     `<p class="iwiki-muted">${escapeHtml(t("popup.empty_response"))}</p>`;
                 regen.hidden = false;
-                scrollIfNeeded();
             },
             setError(message) {
                 body.innerHTML = `<div class="iwiki-error"><strong>${escapeHtml(t("popup.error_title"))}</strong><div>${escapeHtml(
@@ -620,99 +611,41 @@
         });
     }
 
+    // Minimal, safe Markdown renderer — shared with the answer window; loaded
+    // from src/markdown.js, which the manifest injects before this script.
+    const escapeHtml = IWikiMarkdown.escapeHtml;
+    const renderMarkdown = IWikiMarkdown.render;
+
     // -------------------------------------------------------------------------
-    // Minimal, safe Markdown renderer
+    // Context-menu entry point: the background script forwards the selected
+    // text when the user picks "Explain with InstantWiki" from the right-click
+    // menu. Anchors to the live selection when possible.
     // -------------------------------------------------------------------------
-    function escapeHtml(s) {
-        return String(s)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-    }
-
-    function renderMarkdown(src) {
-        if (!src) return "";
-        const codeBlocks = [];
-        src = src.replace(/```(\w*)\n?([\s\S]*?)```/g, (_, _lang, code) => {
-            codeBlocks.push(
-                `<pre><code>${escapeHtml(code.replace(/\n$/, ""))}</code></pre>`,
-            );
-            return ` CB${codeBlocks.length - 1} `;
-        });
-
-        const inline = (t) => {
-            t = escapeHtml(t);
-            t = t.replace(/`([^`]+)`/g, (_, c) => `<code>${c}</code>`);
-            t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-            t = t.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
-            t = t.replace(
-                /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
-                '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
-            );
-            return t;
-        };
-
-        const lines = src.split("\n");
-        let html = "";
-        let listType = null;
-        const closeList = () => {
-            if (listType) {
-                html += `</${listType}>`;
-                listType = null;
+    chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+        if (!msg || msg.type !== "iwikiExplain" || !msg.text) return;
+        const sel = window.getSelection();
+        let rect = null;
+        let anchorNode = document.body;
+        if (sel && sel.rangeCount > 0) {
+            const r = sel.getRangeAt(0).getBoundingClientRect();
+            if (r && (r.width || r.height)) {
+                rect = {
+                    left: r.left,
+                    right: r.right,
+                    top: r.top,
+                    bottom: r.bottom,
+                };
+                anchorNode = sel.getRangeAt(0).commonAncestorContainer;
             }
-        };
-
-        for (const line of lines) {
-            const cb = line.match(/^ CB(\d+) $/);
-            if (cb) {
-                closeList();
-                html += codeBlocks[+cb[1]];
-                continue;
-            }
-            if (/^\s*$/.test(line)) {
-                closeList();
-                continue;
-            }
-            let m;
-            if ((m = line.match(/^###\s+(.*)/))) {
-                closeList();
-                html += `<h3>${inline(m[1])}</h3>`;
-                continue;
-            }
-            if ((m = line.match(/^##\s+(.*)/))) {
-                closeList();
-                html += `<h2>${inline(m[1])}</h2>`;
-                continue;
-            }
-            if ((m = line.match(/^#\s+(.*)/))) {
-                closeList();
-                html += `<h2>${inline(m[1])}</h2>`;
-                continue;
-            }
-            if ((m = line.match(/^\s*[-*]\s+(.*)/))) {
-                if (listType !== "ul") {
-                    closeList();
-                    html += "<ul>";
-                    listType = "ul";
-                }
-                html += `<li>${inline(m[1])}</li>`;
-                continue;
-            }
-            if ((m = line.match(/^\s*\d+\.\s+(.*)/))) {
-                if (listType !== "ol") {
-                    closeList();
-                    html += "<ol>";
-                    listType = "ol";
-                }
-                html += `<li>${inline(m[1])}</li>`;
-                continue;
-            }
-            closeList();
-            html += `<p>${inline(line)}</p>`;
         }
-        closeList();
-        return html;
-    }
+        if (!rect) {
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 3;
+            rect = { left: cx, right: cx, top: cy, bottom: cy };
+        }
+        openPopup({ text: msg.text, rect, anchorNode });
+        sendResponse({ ok: true });
+    });
 
     // -------------------------------------------------------------------------
     // Styles (scoped to the shadow root)
