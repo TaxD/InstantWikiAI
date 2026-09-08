@@ -20,14 +20,15 @@ const OAUTH_REDIRECT_PORT = 1455; // Codex default; 1457 is the documented fallb
 const CHATGPT_BASE = "https://chatgpt.com/backend-api/codex";
 
 // Supported models (static; the options page reads this via "getModels").
-// Both auth modes use the same curated list; the default is the first entry.
-const MODELS = ["gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"];
+// Both auth modes use the same curated list.
+const MODELS = ["gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-6-astra"];
 
 const SETTINGS_DEFAULTS = {
     authMode: "apiKey", // "apiKey" | "chatgpt"
     apiKey: "",
     model: MODELS[1],
     reasoningEffort: "low", // "low" | "medium" | "high" | "xhigh"
+    fastMode: false,
     answerLevel: "basic", // "easy" | "basic" | "professional"
 };
 
@@ -264,14 +265,15 @@ async function streamExplain(port, { text, context }, signal) {
     // Let the model search the web when the page context is not enough.
     const body = {
         model,
+        service_tier: settings.fastMode === true ? "priority" : "default",
         instructions,
         input,
         stream: true,
         tools: [{ type: "web_search" }],
     };
-    // GPT-5 / o-series are reasoning models: they take `reasoning.effort`
+    // GPT-5/6 / o-series are reasoning models: they take `reasoning.effort`
     // instead of `temperature`. ("-chat" variants are not reasoning models.)
-    const isReasoning = /^(gpt-5|o\d)/i.test(model) && !/chat/i.test(model);
+    const isReasoning = /^(gpt-[56]|o\d)/i.test(model) && !/chat/i.test(model);
     if (isReasoning) {
         body.reasoning = { effort: reasoningEffort };
     } else if (authMode !== "chatgpt") {

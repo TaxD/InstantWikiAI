@@ -17,18 +17,20 @@
 
     const body = document.getElementById("body");
     const regen = document.getElementById("regen");
+    const streamRenderer = IWikiMarkdown.createStreamRenderer(body);
     document.getElementById("term").textContent = text;
     document.getElementById("regen-label").textContent = t("popup.regenerate");
     if (text) document.title = `InstantWiki — ${text}`;
 
     chrome.storage.local.get("iwiki_settings", (d) => {
         const s = (d && d.iwiki_settings) || {};
-        document.getElementById("model").textContent = s.model || "";
+        document.getElementById("model").textContent = s.model || "gpt-5.6-terra";
     });
 
     let currentPort = null;
 
     function run() {
+        streamRenderer.cancel();
         if (currentPort) {
             try {
                 currentPort.disconnect();
@@ -53,10 +55,9 @@
             if (!msg) return;
             if (msg.type === "delta") {
                 acc += msg.delta;
-                body.innerHTML =
-                    IWikiMarkdown.render(acc) +
-                    '<span class="iwiki-cursor"></span>';
+                streamRenderer.update(acc);
             } else if (msg.type === "done") {
+                streamRenderer.cancel();
                 body.innerHTML =
                     IWikiMarkdown.render(acc) ||
                     `<p class="iwiki-muted">${escapeHtml(t("popup.empty_response"))}</p>`;
@@ -70,6 +71,7 @@
     }
 
     function setError(message) {
+        streamRenderer.cancel();
         body.innerHTML = `<div class="iwiki-error"><strong>${escapeHtml(
             t("popup.error_title"),
         )}</strong><div>${escapeHtml(message || t("error.unknown"))}</div></div>`;

@@ -2,9 +2,12 @@
 <html>
     <head>
         <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>InstantWiki</title>
         <style>
+            :root { color-scheme: light; }
             * { box-sizing: border-box; }
+            [hidden] { display: none !important; }
             html, body { height: 100%; }
             body {
                 margin: 0;
@@ -109,6 +112,24 @@
                 transition: background 0.12s ease, border-color 0.12s ease;
             }
             .iwiki-regen:hover { background: #eef2ea; border-color: #9cb080; }
+            @media (prefers-color-scheme: dark) {
+                :root { color-scheme: dark; }
+                body { background: #1e2926; color: #e6ece8; }
+                .iwiki-body { color: #e6ece8; }
+                .iwiki-body::-webkit-scrollbar-thumb { border-color: #1e2926; }
+                .iwiki-body h2, .iwiki-body h3, .iwiki-body strong { color: #bad4b0; }
+                .iwiki-body em, .iwiki-body a, .iwiki-model { color: #a3c49c; }
+                .iwiki-body code { background: #34463b; color: #bad4b0; }
+                .iwiki-body pre { background: #141d19; }
+                .iwiki-body pre code { background: transparent; color: inherit; }
+                .iwiki-muted { color: #b0bdb4; }
+                .iwiki-cursor { background: #a3c49c; }
+                .iwiki-error { background: #402923; border-color: #805347; color: #ffad9c; }
+                .iwiki-error strong { color: inherit; }
+                .iwiki-foot { background: #26332e; border-color: #3b4c42; }
+                .iwiki-regen { background: #1e2926; border-color: #4a5e52; color: #bad4b0; }
+                .iwiki-regen:hover { background: #34463b; border-color: #b4cc9c; }
+            }
         </style>
     </head>
     <body>

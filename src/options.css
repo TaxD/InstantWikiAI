@@ -1,8 +1,40 @@
 :root {
+    color-scheme: light;
     --sage: #9cb080;
     --green: #618764;
     --teal: #2b5748;
     --ink: #273338;
+    --surface: #fff;
+    --field: #f6f8f4;
+    --hover: #eef2ea;
+    --border: #d8e0d2;
+    --divider: rgba(39, 51, 56, 0.08);
+    --muted: #6f7a73;
+    --error: #b5482f;
+    --warning: #b07d2f;
+    --button-gradient: linear-gradient(135deg, #618764 0%, #2b5748 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --sage: #b4cc9c;
+        --green: #a3c49c;
+        --teal: #bad4b0;
+        --ink: #e6ece8;
+        --surface: #1e2926;
+        --field: #26332e;
+        --hover: #34463b;
+        --border: #4a5e52;
+        --divider: #3b4c42;
+        --muted: #b0bdb4;
+        --error: #ffad9c;
+        --warning: #edc17a;
+    }
+}
+
+[hidden] {
+    display: none !important;
 }
 
 * {
@@ -32,7 +64,7 @@ body {
 .card {
     width: 100%;
     max-width: 460px;
-    background: #fff;
+    background: var(--surface);
     border-radius: 18px;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
     padding: 22px 20px 18px;
@@ -44,7 +76,7 @@ body {
     gap: 14px;
     padding-bottom: 20px;
     margin-bottom: 8px;
-    border-bottom: 1px solid rgba(39, 51, 56, 0.08);
+    border-bottom: 1px solid var(--divider);
 }
 .brand-badge {
     line-height: 0;
@@ -59,7 +91,7 @@ h1 {
 .subtitle {
     margin: 3px 0 0;
     font-size: 13px;
-    color: #6f7a73;
+    color: var(--muted);
 }
 
 .field {
@@ -84,8 +116,8 @@ select {
     padding: 11px 13px;
     font-size: 14px;
     color: var(--ink);
-    background: #f6f8f4;
-    border: 1px solid #d8e0d2;
+    background: var(--field);
+    border: 1px solid var(--border);
     border-radius: 11px;
     outline: none;
     transition:
@@ -96,22 +128,37 @@ select {
 input:focus,
 select:focus {
     border-color: var(--green);
-    background: #fff;
+    background-color: var(--surface);
     box-shadow: 0 0 0 3px rgba(97, 135, 100, 0.18);
 }
 select {
     cursor: pointer;
-    appearance: none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232B5748' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
-    background-repeat: no-repeat;
-    background-position: right 13px center;
-    padding-right: 36px;
+}
+
+.toggle-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+.toggle-field input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+.toggle-field input:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
 }
 
 .hint {
     margin: 8px 0 0;
     font-size: 12px;
-    color: #8a958d;
+    color: var(--muted);
 }
 
 .ghost {
@@ -121,8 +168,8 @@ select {
     font-size: 13px;
     font-weight: 600;
     color: var(--teal);
-    background: #fff;
-    border: 1px solid #cdd9c8;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 11px;
     cursor: pointer;
     transition:
@@ -130,7 +177,7 @@ select {
         border-color 0.14s ease;
 }
 .ghost:hover {
-    background: #eef2ea;
+    background: var(--hover);
     border-color: var(--sage);
 }
 
@@ -141,7 +188,7 @@ select {
     gap: 14px;
     margin-top: 28px;
     padding-top: 18px;
-    border-top: 1px solid rgba(39, 51, 56, 0.08);
+    border-top: 1px solid var(--divider);
 }
 .saved {
     font-size: 13px;
@@ -154,7 +201,7 @@ select {
     font-size: 14px;
     font-weight: 700;
     color: #fff;
-    background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+    background: var(--button-gradient);
     border: none;
     border-radius: 11px;
     cursor: pointer;
@@ -173,7 +220,7 @@ select {
 }
 
 .modelStatus-error {
-    color: #b5482f !important;
+    color: var(--error) !important;
 }
 .modelStatus-ok {
     color: var(--green) !important;
@@ -184,8 +231,8 @@ select {
     display: flex;
     gap: 6px;
     padding: 4px;
-    background: #f6f8f4;
-    border: 1px solid #d8e0d2;
+    background: var(--field);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 .seg-btn {
@@ -193,7 +240,7 @@ select {
     padding: 9px 12px;
     font-size: 13px;
     font-weight: 700;
-    color: #6f7a73;
+    color: var(--muted);
     background: transparent;
     border: none;
     border-radius: 9px;
@@ -208,7 +255,7 @@ select {
 }
 .seg-btn.active {
     color: #fff;
-    background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+    background: var(--button-gradient);
     box-shadow: 0 4px 10px rgba(43, 87, 72, 0.24);
 }
 
@@ -222,8 +269,8 @@ select {
     justify-content: space-between;
     gap: 12px;
     padding: 11px 13px;
-    background: #f6f8f4;
-    border: 1px solid #d8e0d2;
+    background: var(--field);
+    border: 1px solid var(--border);
     border-radius: 11px;
 }
 .account-email {
@@ -236,5 +283,5 @@ select {
     white-space: nowrap;
 }
 .modelStatus-warn {
-    color: #b07d2f !important;
+    color: var(--warning) !important;
 }

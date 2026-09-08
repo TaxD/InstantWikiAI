@@ -6,7 +6,9 @@
         return String(s)
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
     }
 
     function renderMarkdown(src) {
@@ -93,5 +95,26 @@
         return html;
     }
 
-    globalThis.IWikiMarkdown = { escapeHtml, render: renderMarkdown };
+    // Coalesce streamed chunks into one Markdown/DOM update per frame.
+    function createStreamRenderer(element) {
+        let frame = null;
+        let latest = "";
+        return {
+            update(markdown) {
+                latest = markdown;
+                if (frame !== null) return;
+                frame = requestAnimationFrame(() => {
+                    frame = null;
+                    element.innerHTML = renderMarkdown(latest) +
+                        '<span class="iwiki-cursor"></span>';
+                });
+            },
+            cancel() {
+                if (frame !== null) cancelAnimationFrame(frame);
+                frame = null;
+            },
+        };
+    }
+
+    globalThis.IWikiMarkdown = { escapeHtml, render: renderMarkdown, createStreamRenderer };
 })();

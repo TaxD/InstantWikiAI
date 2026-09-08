@@ -150,12 +150,23 @@
             </section>
 
             <section class="field">
+                <label class="toggle-field" for="fastMode">
+                    <input id="fastMode" type="checkbox" role="switch" aria-describedby="fastModeHint" />
+                    <span data-i18n="options.fast_mode_label">Fast mode</span>
+                </label>
+                <p class="hint" id="fastModeHint" data-i18n="options.fast_mode_hint">
+                    Requests faster processing at a higher cost or credit usage.
+                    Availability depends on the model and account. Off by default.
+                </p>
+            </section>
+
+            <section class="field">
                 <label for="reasoning" data-i18n="options.reasoning_label"
                     >Reasoning effort</label
                 >
                 <select id="reasoning"></select>
                 <p class="hint" data-i18n="options.reasoning_hint">
-                    Applies only to reasoning models (GPT-5 / o-series). Higher
+                    Applies only to reasoning models (GPT-5/6 / o-series). Higher
                     effort reasons more deeply but is slower and uses more
                     tokens.
                 </p>

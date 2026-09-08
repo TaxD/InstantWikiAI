@@ -7,7 +7,7 @@
     const DEFAULTS = {
         authMode: "apiKey",
         apiKey: "",
-        model: "gpt-5.5",
+        model: "gpt-5.6-terra",
         reasoningEffort: "low",
         answerLevel: "basic",
     };
@@ -240,6 +240,7 @@
             currentPort = null;
         }
         if (activePopup) {
+            activePopup.cancelRender();
             activePopup.root.remove();
             activePopup = null;
         }
@@ -273,13 +274,16 @@
         const head = root.querySelector(".iwiki-head");
         const body = root.querySelector(".iwiki-body");
         const regen = root.querySelector(".iwiki-regen");
+        const streamRenderer = IWikiMarkdown.createStreamRenderer(body);
 
         let regenHandler = null;
 
         const popup = {
             root,
+            cancelRender: streamRenderer.cancel,
             scrollAnchor: null,
             setLoading() {
+                streamRenderer.cancel();
                 regen.hidden = true;
                 body.innerHTML =
                     '<div class="iwiki-loading"><span></span><span></span><span></span></div>';
@@ -287,23 +291,24 @@
             // The body does not auto-scroll while streaming: the reader stays
             // at the top (or wherever they scrolled) as text grows.
             setContent(markdown) {
-                body.innerHTML =
-                    renderMarkdown(markdown) +
-                    '<span class="iwiki-cursor"></span>';
+                streamRenderer.update(markdown);
             },
             finish(markdown) {
+                streamRenderer.cancel();
                 body.innerHTML =
                     renderMarkdown(markdown) ||
                     `<p class="iwiki-muted">${escapeHtml(t("popup.empty_response"))}</p>`;
                 regen.hidden = false;
             },
             setError(message) {
+                streamRenderer.cancel();
                 body.innerHTML = `<div class="iwiki-error"><strong>${escapeHtml(t("popup.error_title"))}</strong><div>${escapeHtml(
                     message || t("error.unknown"),
                 )}</div></div>`;
                 regen.hidden = false;
             },
             showSettingsNeeded(mode) {
+                streamRenderer.cancel();
                 const reason =
                     mode === "chatgpt"
                         ? t("popup.need_chatgpt_login")
@@ -652,8 +657,9 @@
     // -------------------------------------------------------------------------
     function CSS() {
         return `
-:host { all: initial; }
+:host { all: initial; color-scheme: light; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 .iwiki-btn {
   position: fixed;
@@ -810,6 +816,25 @@
 }
 .iwiki-popup.dragging { transition: none; }
 .iwiki-regen:hover { background: #eef2ea; border-color: #9CB080; }
+
+@media (prefers-color-scheme: dark) {
+  :host { color-scheme: dark; }
+  .iwiki-popup { background: #1e2926; color: #e6ece8; border-color: #4a5e52; }
+  .iwiki-body { color: #e6ece8; }
+  .iwiki-body::-webkit-scrollbar-thumb { border-color: #1e2926; }
+  .iwiki-body h2, .iwiki-body h3, .iwiki-body strong { color: #bad4b0; }
+  .iwiki-body em, .iwiki-body a, .iwiki-model { color: #a3c49c; }
+  .iwiki-body code { background: #34463b; color: #bad4b0; }
+  .iwiki-body pre { background: #141d19; }
+  .iwiki-body pre code { background: transparent; color: inherit; }
+  .iwiki-muted { color: #b0bdb4; }
+  .iwiki-cursor { background: #a3c49c; }
+  .iwiki-error { background: #402923; border-color: #805347; color: #ffad9c; }
+  .iwiki-error strong { color: inherit; }
+  .iwiki-foot { background: #26332e; border-color: #3b4c42; }
+  .iwiki-regen { background: #1e2926; border-color: #4a5e52; color: #bad4b0; }
+  .iwiki-regen:hover { background: #34463b; border-color: #b4cc9c; }
+}
 `;
     }
 })();

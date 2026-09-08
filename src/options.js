@@ -12,10 +12,11 @@ const DEFAULTS = {
     uiLanguage: "en", // resolved from the browser after IWikiI18n.init()
     language: "en",
     reasoningEffort: "low",
+    fastMode: false,
     answerLevel: "basic",
 };
 
-// Reasoning effort for GPT-5 and o-series models. Mirror of background.js.
+// Reasoning effort for GPT-5/6 and o-series models. Mirror of background.js.
 const REASONING_EFFORTS = [
     { labelKey: "reasoning.low", label: "Low", value: "low" },
     { labelKey: "reasoning.medium", label: "Medium", value: "medium" },
@@ -49,6 +50,7 @@ const els = {
     toggleKey: document.getElementById("toggleKey"),
     model: document.getElementById("model"),
     reasoning: document.getElementById("reasoning"),
+    fastMode: document.getElementById("fastMode"),
     language: document.getElementById("language"),
     languageSuggestions: document.getElementById("languageSuggestions"),
     answerLevel: document.getElementById("answerLevel"),
@@ -87,6 +89,7 @@ async function init() {
     els.uiLanguage.value = settings.uiLanguage;
     els.language.value = settings.language;
     els.reasoning.value = settings.reasoningEffort;
+    els.fastMode.checked = settings.fastMode === true;
     els.answerLevel.value = settings.answerLevel;
 
     await applyAuthMode(authMode);
@@ -113,6 +116,7 @@ async function init() {
     els.apiKey.addEventListener("change", save);
     els.model.addEventListener("change", save);
     els.reasoning.addEventListener("change", save);
+    els.fastMode.addEventListener("change", save);
     els.language.addEventListener("change", save);
     els.answerLevel.addEventListener("change", save);
 }
@@ -328,6 +332,7 @@ function save() {
         authMode,
         apiKey: els.apiKey.value.trim(),
         model: els.model.value ? els.model.value : DEFAULTS.model,
+        fastMode: els.fastMode.checked,
         uiLanguage: normalizeUiLanguageValue(
             els.uiLanguage.value,
             DEFAULTS.uiLanguage,
