@@ -56,7 +56,7 @@
         "position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;z-index:2147483647;";
     const shadow = host.attachShadow({ mode: "open" });
     const style = document.createElement("style");
-    style.textContent = CSS();
+    style.textContent = CSS() + IWikiMarkdown.styles;
     shadow.appendChild(style);
     (document.documentElement || document.body).appendChild(host);
 
@@ -294,10 +294,8 @@
                 streamRenderer.update(markdown);
             },
             finish(markdown) {
-                streamRenderer.cancel();
-                body.innerHTML =
-                    renderMarkdown(markdown) ||
-                    `<p class="iwiki-muted">${escapeHtml(t("popup.empty_response"))}</p>`;
+                streamRenderer.finish(markdown,
+                    `<p class="iwiki-muted">${escapeHtml(t("popup.empty_response"))}</p>`);
                 regen.hidden = false;
             },
             setError(message) {
@@ -616,10 +614,8 @@
         });
     }
 
-    // Minimal, safe Markdown renderer — shared with the answer window; loaded
-    // from src/markdown.js, which the manifest injects before this script.
+    // Shared renderer bundle is injected before this script.
     const escapeHtml = IWikiMarkdown.escapeHtml;
-    const renderMarkdown = IWikiMarkdown.render;
 
     // -------------------------------------------------------------------------
     // Context-menu entry point: the background script forwards the selected
@@ -741,26 +737,6 @@
   border: 2px solid #fff;
 }
 
-.iwiki-body p { margin: 0 0 9px; }
-.iwiki-body h2 { font-size: 15px; margin: 12px 0 6px; color: #2B5748; }
-.iwiki-body h3 { font-size: 14px; margin: 10px 0 5px; color: #2B5748; }
-.iwiki-body ul, .iwiki-body ol { margin: 4px 0 10px; padding-left: 20px; }
-.iwiki-body li { margin: 3px 0; }
-.iwiki-body strong { color: #2B5748; font-weight: 700; }
-.iwiki-body em { color: #618764; }
-.iwiki-body a { color: #618764; text-decoration: underline; }
-.iwiki-body code {
-  background: #eef2ea; color: #2B5748;
-  padding: 1px 5px; border-radius: 5px;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  font-size: 12.5px;
-}
-.iwiki-body pre {
-  background: #273338; color: #e9efe6;
-  padding: 10px 12px; border-radius: 10px;
-  overflow-x: auto; margin: 8px 0;
-}
-.iwiki-body pre code { background: transparent; color: inherit; padding: 0; }
 .iwiki-muted { color: #8a978f; }
 
 .iwiki-cursor {
@@ -822,11 +798,7 @@
   .iwiki-popup { background: #1e2926; color: #e6ece8; border-color: #4a5e52; }
   .iwiki-body { color: #e6ece8; }
   .iwiki-body::-webkit-scrollbar-thumb { border-color: #1e2926; }
-  .iwiki-body h2, .iwiki-body h3, .iwiki-body strong { color: #bad4b0; }
-  .iwiki-body em, .iwiki-body a, .iwiki-model { color: #a3c49c; }
-  .iwiki-body code { background: #34463b; color: #bad4b0; }
-  .iwiki-body pre { background: #141d19; }
-  .iwiki-body pre code { background: transparent; color: inherit; }
+  .iwiki-model { color: #a3c49c; }
   .iwiki-muted { color: #b0bdb4; }
   .iwiki-cursor { background: #a3c49c; }
   .iwiki-error { background: #402923; border-color: #805347; color: #ffad9c; }

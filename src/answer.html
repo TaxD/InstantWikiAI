@@ -45,27 +45,6 @@
             .iwiki-body::-webkit-scrollbar-thumb {
                 background: #9cb080; border-radius: 8px; border: 2px solid #fff;
             }
-            .iwiki-body p { margin: 0 0 9px; }
-            .iwiki-body h2 { font-size: 15px; margin: 12px 0 6px; color: #2b5748; }
-            .iwiki-body h3 { font-size: 14px; margin: 10px 0 5px; color: #2b5748; }
-            .iwiki-body ul, .iwiki-body ol { margin: 4px 0 10px; padding-left: 20px; }
-            .iwiki-body li { margin: 3px 0; }
-            .iwiki-body strong { color: #2b5748; font-weight: 700; }
-            .iwiki-body em { color: #618764; }
-            .iwiki-body a { color: #618764; text-decoration: underline; }
-            .iwiki-body code {
-                background: #eef2ea; color: #2b5748;
-                padding: 1px 5px; border-radius: 5px;
-                font-family: "SFMono-Regular", Consolas, "Liberation Mono",
-                    Menlo, monospace;
-                font-size: 12.5px;
-            }
-            .iwiki-body pre {
-                background: #273338; color: #e9efe6;
-                padding: 10px 12px; border-radius: 10px;
-                overflow-x: auto; margin: 8px 0;
-            }
-            .iwiki-body pre code { background: transparent; color: inherit; padding: 0; }
             .iwiki-muted { color: #8a978f; }
             .iwiki-cursor {
                 display: inline-block; width: 7px; height: 15px;
@@ -117,11 +96,7 @@
                 body { background: #1e2926; color: #e6ece8; }
                 .iwiki-body { color: #e6ece8; }
                 .iwiki-body::-webkit-scrollbar-thumb { border-color: #1e2926; }
-                .iwiki-body h2, .iwiki-body h3, .iwiki-body strong { color: #bad4b0; }
-                .iwiki-body em, .iwiki-body a, .iwiki-model { color: #a3c49c; }
-                .iwiki-body code { background: #34463b; color: #bad4b0; }
-                .iwiki-body pre { background: #141d19; }
-                .iwiki-body pre code { background: transparent; color: inherit; }
+                .iwiki-model { color: #a3c49c; }
                 .iwiki-muted { color: #b0bdb4; }
                 .iwiki-cursor { background: #a3c49c; }
                 .iwiki-error { background: #402923; border-color: #805347; color: #ffad9c; }
@@ -131,6 +106,7 @@
                 .iwiki-regen:hover { background: #34463b; border-color: #b4cc9c; }
             }
         </style>
+        <link rel="stylesheet" href="markdown.css">
     </head>
     <body>
         <div class="iwiki-head">
@@ -154,7 +130,7 @@
             </button>
         </div>
         <script src="i18n.js"></script>
-        <script src="markdown.js"></script>
+        <script src="vendor/markdown.js"></script>
         <script src="answer.js"></script>
     </body>
 </html>

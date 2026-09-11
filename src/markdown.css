@@ -1,0 +1,52 @@
+.iwiki-body { min-height: 0; min-width: 0; overflow-x: hidden; overflow-wrap: anywhere; }
+.iwiki-body p { margin: 0 0 9px; }
+.iwiki-body :is(h1, h2, h3, h4, h5, h6) { margin: 14px 0 6px; color: #2b5748; line-height: 1.35; }
+.iwiki-body h1 { font-size: 20px; }
+.iwiki-body h2 { font-size: 18px; }
+.iwiki-body h3 { font-size: 16px; }
+.iwiki-body :is(h4, h5, h6) { font-size: 14px; }
+.iwiki-body :is(ul, ol) { margin: 4px 0 10px; padding-left: 24px; }
+.iwiki-body li { margin: 3px 0; }
+.iwiki-body li > :is(ul, ol) { margin-bottom: 4px; }
+.iwiki-body strong { color: #2b5748; font-weight: 700; }
+.iwiki-body em, .iwiki-body a { color: #618764; }
+.iwiki-body a { text-decoration: underline; }
+.iwiki-body code { background: #eef2ea; color: #2b5748; padding: 1px 5px; border-radius: 5px; font: 12.5px "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+.iwiki-body pre { background: #273338; color: #e9efe6; padding: 10px 12px; border-radius: 10px; overflow-x: auto; margin: 8px 0; white-space: pre; overflow-wrap: normal; }
+.iwiki-body pre code { background: transparent; color: inherit; padding: 0; }
+.iwiki-body blockquote { margin: 10px 0; border-left: 3px solid #9cb080; padding: 4px 12px; background: #f6f8f4; }
+.iwiki-body blockquote > :last-child { margin-bottom: 0; }
+.iwiki-body hr { border: 0; border-top: 1px solid #cdd9c8; margin: 14px 0; }
+.iwiki-table { overflow-x: auto; margin: 10px 0; }
+.iwiki-body table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.iwiki-body :is(th, td) { border: 1px solid #cdd9c8; padding: 6px 9px; min-width: 80px; vertical-align: top; }
+.iwiki-body th { text-align: left; background: #eef2ea; font-weight: 700; }
+.iwiki-body tbody tr:nth-child(even) { background: #f6f8f4; }
+.iwiki-body img { max-width: 100%; height: auto; }
+.iwiki-body details { margin: 10px 0; padding: 8px 10px; border: 1px solid #cdd9c8; border-radius: 8px; }
+.iwiki-body summary { cursor: pointer; font-weight: 600; }
+.iwiki-body .task-list-item { list-style: none; }
+.iwiki-body .task-list-item-checkbox { margin: 0 6px 0 -18px; accent-color: #618764; }
+.iwiki-body .footnotes { font-size: 12px; }
+.iwiki-body math { font-size: 1.1em; }
+.iwiki-body math[display="block"] { display: block math; overflow-x: auto; padding: 8px 0; margin: 8px 0; }
+.iwiki-body .katex-error { color: #a22e25; white-space: pre-wrap; }
+.iwiki-diagram { display: block; width: 100%; height: 300px; resize: vertical; border: 1px solid #cdd9c8; border-radius: 8px; margin: 10px 0; background: #fff; }
+.iwiki-body :focus-visible { outline: 2px solid #618764; outline-offset: 2px; }
+.iwiki-body .hljs-comment, .iwiki-body .hljs-quote { color: #a8b7ad; }
+.iwiki-body .hljs-keyword, .iwiki-body .hljs-selector-tag, .iwiki-body .hljs-literal { color: #d7b9ff; }
+.iwiki-body .hljs-string, .iwiki-body .hljs-attr { color: #b6da9c; }
+.iwiki-body .hljs-number, .iwiki-body .hljs-symbol { color: #ffd399; }
+.iwiki-body .hljs-title, .iwiki-body .hljs-built_in, .iwiki-body .hljs-type { color: #9edbff; }
+@media (prefers-color-scheme: dark) {
+    .iwiki-body :is(h1, h2, h3, h4, h5, h6), .iwiki-body strong { color: #bad4b0; }
+    .iwiki-body em, .iwiki-body a { color: #a3c49c; }
+    .iwiki-body code { background: #34463b; color: #bad4b0; }
+    .iwiki-body pre { background: #141d19; }
+    .iwiki-body pre code { background: transparent; color: inherit; }
+    .iwiki-body blockquote, .iwiki-body tbody tr:nth-child(even) { background: #26332e; }
+    .iwiki-body th { background: #34463b; }
+    .iwiki-body :is(th, td, hr, details), .iwiki-diagram { border-color: #4a5e52; }
+    .iwiki-body .katex-error { color: #ffad9c; }
+    .iwiki-diagram { background: #1e2926; }
+}

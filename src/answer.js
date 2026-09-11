@@ -57,10 +57,8 @@
                 acc += msg.delta;
                 streamRenderer.update(acc);
             } else if (msg.type === "done") {
-                streamRenderer.cancel();
-                body.innerHTML =
-                    IWikiMarkdown.render(acc) ||
-                    `<p class="iwiki-muted">${escapeHtml(t("popup.empty_response"))}</p>`;
+                streamRenderer.finish(acc,
+                    `<p class="iwiki-muted">${escapeHtml(t("popup.empty_response"))}</p>`);
                 regen.hidden = false;
             } else if (msg.type === "error") {
                 setError(msg.error);

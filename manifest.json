@@ -34,13 +34,17 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["src/i18n.js", "src/markdown.js", "src/content.js"],
+      "js": ["src/i18n.js", "src/vendor/markdown.js", "src/content.js"],
       "run_at": "document_idle"
     }
   ],
+  "sandbox": { "pages": ["src/diagram.html"] },
+  "content_security_policy": {
+    "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; font-src 'self'; connect-src 'none'"
+  },
   "web_accessible_resources": [
     {
-      "resources": ["locales/strings.csv", "locales/languages.csv"],
+      "resources": ["locales/strings.csv", "locales/languages.csv", "src/diagram.html", "src/vendor/diagram.js"],
       "matches": ["<all_urls>"]
     }
   ]

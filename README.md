@@ -17,6 +17,8 @@ A Chrome extension: select any text on a page, press the **"I" button** that app
 
 - Drag-select a word or phrase on any web page → click the `I` button that appears → read the explanation popup
 - Use **Regenerate** at the bottom of the popup to ask again
+- Answers support Markdown tables (including alignment and horizontal scrolling), headings, nested lists, task lists, quotes, links/images, footnotes, strikethrough, and highlighted code. LaTeX math supports `$…$`, `$$…$$`, `\(…\)`, `\[…\]`, and math/latex/tex fences. Mermaid fences become diagrams when streaming finishes; their source remains available in a disclosure below the diagram.
+- Safe HTML formatting such as `<br>`, `<details>`, `<sup>`, and `<sub>` is supported. Executable HTML and unsafe URLs are removed. Rendering libraries are bundled locally, and diagrams run in a sandbox with no network access. Unknown code languages and invalid formulas/diagrams remain readable as text.
 - Settings, in-page popups, and answer windows automatically follow your system's light/dark appearance, including changes while open.
 - Toggle **Fast mode** in settings to request faster processing. The setting saves automatically, defaults to off, and applies to both authentication modes without changing the model or reasoning effort. Requests use `service_tier: "priority"` when on and `"default"` when off. Availability depends on your model/account, and enabling it increases API cost or ChatGPT credit usage. See [API Fast mode](https://developers.openai.com/api/docs/guides/priority-processing) and [Codex Fast mode](https://learn.chatgpt.com/docs/agent-configuration/speed).
 
@@ -40,7 +42,9 @@ A Chrome extension: select any text on a page, press the **"I" button** that app
 
 ## Development
 
-Run regression checks with `node tests/regression.cjs` (Node.js 22+; no dependencies or credentials required).
+Use Node.js 26+ (or a supported LTS version listed in `package.json`) and run `npm ci`, `npm run build`, then `npm test`. Tests use synthetic responses; no credentials are needed.
+
+The generated files in `src/vendor/` are committed so **Load unpacked** still works without Node.js or a build step. Rebuild and include these files whenever changing the renderer or its dependencies. The build also collects third-party licenses.
 
 ## License
 
