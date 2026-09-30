@@ -24,7 +24,7 @@
 
     chrome.storage.local.get("iwiki_settings", (d) => {
         const s = (d && d.iwiki_settings) || {};
-        document.getElementById("model").textContent = s.model || "gpt-5.6-terra";
+        document.getElementById("model").textContent = s.model || "gpt-6.1-sol";
     });
 
     let currentPort = null;

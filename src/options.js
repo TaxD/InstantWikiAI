@@ -8,7 +8,7 @@ const t = function (key, params) {
 const DEFAULTS = {
     authMode: "apiKey",
     apiKey: "",
-    model: "gpt-5.6-terra",
+    model: "gpt-6.1-sol",
     uiLanguage: "en", // resolved from the browser after IWikiI18n.init()
     language: "en",
     reasoningEffort: "low",

@@ -38,7 +38,7 @@ async function check() {
     let models;
     onMessage({ type: "getModels" }, {}, (res) => { models = res.models; });
     assert.ok(models.includes("gpt-6-astra"));
-    assert.equal(vm.runInContext("SETTINGS_DEFAULTS.model", background), "gpt-5.6-terra");
+    assert.equal(vm.runInContext("SETTINGS_DEFAULTS.model", background), "gpt-6.1-sol");
     for (const authMode of ["apiKey", "chatgpt"]) {
         for (const model of models) {
             for (const effort of ["low", "high", "xhigh", "invalid"]) {
